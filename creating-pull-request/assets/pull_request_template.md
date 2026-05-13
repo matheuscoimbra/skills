@@ -1,98 +1,98 @@
-## Classificacao
+## Classification
 
-**Tipo:** `tipo(escopo): assunto`
+**Type:** `type(scope): subject`
 
-- **tipo**: `feat|fix|docs|style|refactor|perf|test|chore` *(obrigatorio)*
-- **escopo**: `${GIT_BRANCH_NAME}` *(obrigatorio)*
-- **assunto**: Descricao breve da mudanca *(opcional)*
+- **type**: `feat|fix|docs|style|refactor|perf|test|chore` *(required)*
+- **scope**: `${GIT_BRANCH_NAME}` *(required)*
+- **subject**: Brief description of the change *(optional)*
 ---
 
-## Descricao
+## Description
 
-<!-- Descreva brevemente o que foi implementado/alterado -->
+<!-- Briefly describe what was implemented/changed -->
 
-**Resumo das mudancas:**
+**Summary of changes:**
 -
 -
 -
 
-**Contexto/Motivacao:**
-<!-- Por que essa mudanca foi necessaria? -->
+**Context/Motivation:**
+<!-- Why was this change necessary? -->
 
 ---
 
-## Links e Referencias
+## Links and References
 
 **Jira:** https://{{company_name}}.atlassian.net/browse/{{BRANCH-NAME}}
 
-**Links relacionados:**
-<!-- Adicione links para: chamados de banco, seguranca, documentacao tecnica, etc. -->
-- [ ] Chamado de banco:
-- [ ] Chamado de seguranca:
-- [ ] Documentacao:
+**Related links:**
+<!-- Add links for: database tickets, security, technical documentation, etc. -->
+- [ ] Database ticket:
+- [ ] Security ticket:
+- [ ] Documentation:
 
 ---
 
-## Tipo de Mudanca
+## Type of Change
 
-- [ ] **Bug fix** - Correcao que resolve um problema sem quebrar funcionalidade existente
-- [ ] **Nova feature** - Funcionalidade que adiciona uma capacidade ao sistema
-- [ ] **Breaking change** - Mudanca que quebra compatibilidade com versao anterior
-- [ ] **Refatoracao** - Melhoria de codigo sem alterar comportamento
-- [ ] **Configuracao** - Mudancas em configuracao, properties, Docker, etc.
-- [ ] **Performance** - Melhoria de performance sem alterar funcionalidade
-- [ ] **Documentacao** - Apenas mudancas na documentacao
+- [ ] **Bug fix** - A fix that resolves an issue without breaking existing functionality
+- [ ] **New feature** - Functionality that adds a capability to the system
+- [ ] **Breaking change** - A change that breaks backward compatibility
+- [ ] **Refactor** - Code improvement without changing behavior
+- [ ] **Configuration** - Changes to config, properties, Docker, etc.
+- [ ] **Performance** - Performance improvement without changing functionality
+- [ ] **Documentation** - Documentation-only changes
 
 ---
 
 ## Checklist
 
-### Checklist de Desenvolvimento
+### Development Checklist
 
-- [ ] Rodei todos os testes localmente? Teste unitario, End2End, de Integracao...
-- [ ] Revisei meu proprio codigo linha por linha
-- [ ] Logs estao consistentes? Level correto? Info, Debug, Warn e Error
-- [ ] Verifiquei se nao ha dados sensiveis expostos? Senhas, campos nao cifrados no banco
-- [ ] Criei as variaveis externas necessarias? Secret, kflag...
-- [ ] Os chamados necessarios foram executados? Banco, SQS, Seguranca...
+- [ ] Did I run all tests locally? Unit, End-to-end, Integration tests...
+- [ ] Did I review my own code line by line?
+- [ ] Are logs consistent? Correct level — Info, Debug, Warn, Error
+- [ ] Did I check for exposed sensitive data? Passwords, unencrypted DB fields
+- [ ] Did I create the required external variables? Secrets, feature flags...
+- [ ] Were the required tickets executed? Database, SQS, Security...
 
 ---
 
-## Impacto e Consideracoes
+## Impact and Considerations
 
 ### **Performance**
-<!-- Ha impacto na performance? Como foi mitigado? -->
+<!-- Is there a performance impact? How was it mitigated? -->
 
-### **Compatibilidade**
-<!-- Ha quebras de compatibilidade? Plano de migracao? -->
+### **Compatibility**
+<!-- Are there breaking changes? Migration plan? -->
 
 ### **Rollback**
-<!-- Como fazer rollback se necessario? -->
+<!-- How to rollback if needed? -->
 
 ---
 
-## Para o Revisor
+## For the Reviewer
 
-**Pontos de atencao:**
-<!-- Destaque pontos especificos que o revisor deve focar -->
+**Attention points:**
+<!-- Highlight specific points the reviewer should focus on -->
 
-**Duvidas/Discussoes:**
-<!-- Pontos que precisam de discussao ou validacao -->
+**Questions/Discussions:**
+<!-- Points that need discussion or validation -->
 
 ---
 
-## Exemplo de PR
+## Example PR
 
 ```markdown
-## Classificacao
+## Classification
 
 `refactor(PROJ-0001): optimize async operations and fix typos in campaign logic`
 
 ---
 
-## Descricao
+## Description
 
-**Resumo das mudancas:**
+**Summary of changes:**
 - Introduced reusable methods for cleaner code in discount and simulation logic
 - Replaced stream filters with pre-indexed maps for better performance
 - Improved variable naming and removed redundant logger statements
@@ -100,48 +100,48 @@
 - Updated deployment values for resource-based autoscaling and enforced max cache time
 - Optimized async operations in VariableService using virtual threads
 
-**Contexto/Motivacao:**
+**Context/Motivation:**
 This refactoring improves code maintainability, performance, and readability by consolidating common patterns, optimizing data access patterns, and leveraging Java 21 virtual threads for better async execution.
 
 ---
 
-## Links e Referencias
+## Links and References
 
 **Jira:** https://acme.atlassian.net/browse/PROJ-0001
 
-**Links relacionados:**
-- [ ] Chamado de banco: N/A
-- [ ] Chamado de seguranca: N/A
-- [ ] Documentacao: N/A
+**Related links:**
+- [ ] Database ticket: N/A
+- [ ] Security ticket: N/A
+- [ ] Documentation: N/A
 
 ---
 
-## Tipo de Mudanca
+## Type of Change
 
-- [ ] **Bug fix** - Correcao que resolve um problema sem quebrar funcionalidade existente
-- [ ] **Nova feature** - Funcionalidade que adiciona uma capacidade ao sistema
-- [ ] **Breaking change** - Mudanca que quebra compatibilidade com versao anterior
-- [x] **Refatoracao** - Melhoria de codigo sem alterar comportamento
-- [ ] **Configuracao** - Mudancas em configuracao, properties, Docker, etc.
-- [x] **Performance** - Melhoria de performance sem alterar funcionalidade
-- [ ] **Documentacao** - Apenas mudancas na documentacao
+- [ ] **Bug fix** - A fix that resolves an issue without breaking existing functionality
+- [ ] **New feature** - Functionality that adds a capability to the system
+- [ ] **Breaking change** - A change that breaks backward compatibility
+- [x] **Refactor** - Code improvement without changing behavior
+- [ ] **Configuration** - Changes to config, properties, Docker, etc.
+- [x] **Performance** - Performance improvement without changing functionality
+- [ ] **Documentation** - Documentation-only changes
 
 ---
 
 ## Checklist
 
-### Checklist de Desenvolvimento
+### Development Checklist
 
-- [x] Rodei todos os testes localmente? Teste unitario, End2End, de Integracao...
-- [x] Revisei meu proprio codigo linha por linha
-- [ ] Logs estao consistentes? Level correto? Info, Debug, Warn e Error
-- [ ] Verifiquei se nao ha dados sensiveis expostos? Senhas, campos nao cifrados no banco
-- [ ] Criei as variaveis externas necessarias? Secret, kflag...
-- [ ] Os chamados necessarios foram executados? Banco, SQS, Seguranca...
+- [x] Did I run all tests locally? Unit, End-to-end, Integration tests...
+- [x] Did I review my own code line by line?
+- [ ] Are logs consistent? Correct level — Info, Debug, Warn, Error
+- [ ] Did I check for exposed sensitive data? Passwords, unencrypted DB fields
+- [ ] Did I create the required external variables? Secrets, feature flags...
+- [ ] Were the required tickets executed? Database, SQS, Security...
 
 ---
 
-## Impacto e Consideracoes
+## Impact and Considerations
 
 ### **Performance**
 Improved performance through:
@@ -149,21 +149,21 @@ Improved performance through:
 - Virtual threads in VariableService for better async execution
 - Optimized cache configuration with max time enforcement
 
-### **Compatibilidade**
-No breaking changes - internal refactoring only. All public APIs remain the same.
+### **Compatibility**
+No breaking changes — internal refactoring only. All public APIs remain the same.
 
 ### **Rollback**
-Standard rollback procedure - revert to previous version if needed. No database migrations or external dependencies changed.
+Standard rollback procedure — revert to previous version if needed. No database migrations or external dependencies changed.
 
 ---
 
-## Para o Revisor
+## For the Reviewer
 
-**Pontos de atencao:**
+**Attention points:**
 - Review the reusable methods in PersonDiscountUseCase and SimulatePersonDiscountUseCase
 - Check the virtual thread implementation in VariableService
 - Validate the map-based optimization replaces stream operations correctly
 
-**Duvidas/Discussoes:**
+**Questions/Discussions:**
 - Confirm cache configuration changes align with infrastructure requirements
 ```

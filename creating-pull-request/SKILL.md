@@ -1,7 +1,7 @@
 ---
 name: creating-pull-request
 description: |
-    Automated PR creation following the project's pull request template, with interactive prompts for checklist items, related links, and Jira validation. TRIGGER when: user asks to create/open a pull request after committing changes; user requests a PR targeting a specific branch (e.g. develop, main); user types phrases like "create pull request", "create the pull request", "create PR", "open PR", "answer yourself the questions". AUTONOMOUS MODE: when user says "answer yourself the questions" or "responda você mesmo as perguntas", invoke this skill and derive all answers from git context (diff, commit messages, branch name) without calling AskUserQuestion. SKIP when: user only wants to commit, push, or review an existing PR without opening a new one.
+    Automated PR creation following the project's pull request template, with interactive prompts for checklist items, related links, and Jira validation. TRIGGER when: user asks to create/open a pull request after committing changes; user requests a PR targeting a specific branch (e.g. develop, main); user types phrases like "create pull request", "create the pull request", "create PR", "open PR", "answer yourself the questions", or the equivalent in Portuguese ("criar PR", "abrir pull request", "responda você mesmo as perguntas"). AUTONOMOUS MODE: when user says "answer yourself the questions" or "responda você mesmo as perguntas", invoke this skill and derive all answers from git context (diff, commit messages, branch name) without calling AskUserQuestion. SKIP when: user only wants to commit, push, or review an existing PR without opening a new one.
 compatibility: Requires git, GitHub CLI
 metadata:
   author: matheus-coimbra
@@ -13,10 +13,10 @@ When user says "answer yourself the questions", "responda você mesmo as pergunt
 
 - **DO NOT** call `AskUserQuestion` at any step
 - Derive all answers from git context:
-  - **PR Type**: infer from commit message prefixes (`fix` → Bug fix, `feat` → Nova feature, `refactor` → Refatoração, etc.)
-  - **Jira link**: extract ticket number from branch name and infer the Atlassian company name (see "Inferring company_name" below)
-  - **Additional links**: default to "Nenhum adicional"
-  - **Checklist**: mark "Testes rodados localmente" and "Código revisado linha por linha" as checked by default; omit items you cannot verify from context
+  - **PR Type**: infer from commit message prefixes (`fix` → Bug fix, `feat` → New feature, `refactor` → Refactor, etc.)
+  - **Jira link**: extract the ticket number from the branch name and resolve `{{company_name}}` per the "Inferring company_name" section below
+  - **Additional links**: default to "None"
+  - **Checklist**: mark "Tests run locally" and "Code reviewed line by line" as checked by default; omit items you cannot verify from context
   - **Impact**: default to no special impacts unless commit messages indicate otherwise
   - **Reviewer notes**: generate based on the most complex or risky changes detected in the diff
 - Proceed directly to Step 5 (Generate PR Description) after completing Steps 1–2
@@ -37,7 +37,7 @@ The Jira URL has the form `https://{{company_name}}.atlassian.net/browse/{TICKET
    ```
    If a single distinct subdomain appears, use it.
 3. **Recent PR descriptions**: `gh pr list --state all --limit 20 --json body | grep -Eo '[a-z0-9-]+\.atlassian\.net'`. If a single subdomain dominates, use it.
-4. **Ask the user once** (interactive mode only): "Qual é o subdomínio Atlassian da sua empresa? (ex: `acme` para `acme.atlassian.net`)". After receiving an answer, persist it:
+4. **Ask the user once** (interactive mode only): "What is your company's Atlassian subdomain? (e.g. `acme` for `acme.atlassian.net`)". After receiving an answer, persist it:
    ```bash
    mkdir -p ~/.claude && echo "JIRA_COMPANY={value}" >> ~/.claude/.creating-pr-config
    ```
@@ -78,93 +78,93 @@ Use the `AskUserQuestion` tool to collect information. Ask questions **one at a 
 
 **Question 1: PR Type**
 ```
-Question: "Qual o tipo de mudança deste PR?"
+Question: "What is the type of change for this PR?"
 Options:
-- Bug fix - Correção que resolve problema sem quebrar funcionalidade
-- Nova feature - Funcionalidade que adiciona capacidade ao sistema
-- Breaking change - Mudança que quebra compatibilidade
-- Refatoração - Melhoria de código sem alterar comportamento
-- Configuração - Mudanças em config, properties, Docker
-- Performance - Melhoria de performance
-- Documentação - Apenas mudanças na documentação
+- Bug fix - A fix that resolves an issue without breaking existing functionality
+- New feature - Functionality that adds a capability to the system
+- Breaking change - A change that breaks backward compatibility
+- Refactor - Code improvement without changing behavior
+- Configuration - Changes to config, properties, Docker, etc.
+- Performance - Performance improvement
+- Documentation - Documentation-only changes
 MultiSelect: false
 ```
 
 **Question 2: Jira Link Validation**
 ```
-Question: "O link do Jira está correto? https://{{company_name}}.atlassian.net/browse/{BRANCH-NAME}"
+Question: "Is the Jira link correct? https://{{company_name}}.atlassian.net/browse/{BRANCH-NAME}"
 Options:
-- Sim, está correto
-- Não, vou fornecer o link correto
+- Yes, it's correct
+- No, I'll provide the correct link
 MultiSelect: false
 ```
 
-If "Não", ask follow-up question:
+If "No", ask follow-up question:
 ```
-Question: "Qual é o link correto do Jira?"
+Question: "What is the correct Jira link?"
 (Use free text from "Other" option)
 ```
 
 **Question 3: Additional Links**
 ```
-Question: "Deseja adicionar links relacionados? (Selecione todos que se aplicam)"
+Question: "Would you like to add related links? (Select all that apply)"
 Options:
-- Chamado de banco
-- Chamado de segurança
-- Documentação técnica
-- Link de design/mockup
-- Nenhum adicional
+- Database ticket
+- Security ticket
+- Technical documentation
+- Design/mockup link
+- None
 MultiSelect: true
 ```
 
-For each selected option (except "Nenhum adicional"), ask:
+For each selected option (except "None"), ask:
 ```
-Question: "Cole o link para: {tipo_de_link}"
+Question: "Paste the link for: {link_type}"
 (Use free text from "Other" option)
 ```
 
 **Question 4: Development Checklist**
 ```
-Question: "Marque os itens do checklist de desenvolvimento que se aplicam:"
+Question: "Check the development checklist items that apply:"
 Options:
-- Testes rodados localmente (unitário, E2E, integração)
-- Código revisado linha por linha
-- Logs estão consistentes (level correto)
-- Dados sensíveis verificados (sem exposição)
-- Variáveis externas criadas (secrets, kflags)
-- Chamados executados (banco, SQS, segurança)
+- Tests run locally (unit, E2E, integration)
+- Code reviewed line by line
+- Logs are consistent (correct level)
+- Sensitive data checked (no exposure)
+- External variables created (secrets, feature flags)
+- Required tickets executed (database, SQS, security)
 MultiSelect: true
 ```
 
 **Question 5: Impact Sections**
 ```
-Question: "Há impactos especiais a documentar?"
+Question: "Are there special impacts to document?"
 Options:
-- Performance - Há impacto na performance
-- Compatibilidade - Há quebras de compatibilidade
-- Rollback - Procedimento de rollback não-padrão
-- Nenhum impacto especial
+- Performance - There is a performance impact
+- Compatibility - There are breaking changes
+- Rollback - Non-standard rollback procedure
+- No special impact
 MultiSelect: true
 ```
 
 For each selected impact, ask for details:
 ```
-Question: "Descreva o impacto de {tipo_impacto}:"
+Question: "Describe the {impact_type} impact:"
 (Use free text from "Other" option)
 ```
 
 **Question 6: Reviewer Notes**
 ```
-Question: "Deseja adicionar pontos de atenção para o revisor?"
+Question: "Would you like to add attention points for the reviewer?"
 Options:
-- Sim, vou adicionar pontos específicos
-- Não, o PR é autoexplicativo
+- Yes, I'll add specific points
+- No, the PR is self-explanatory
 MultiSelect: false
 ```
 
-If "Sim", ask:
+If "Yes", ask:
 ```
-Question: "Descreva os pontos de atenção para o revisor:"
+Question: "Describe the attention points for the reviewer:"
 (Use free text from "Other" option)
 ```
 
@@ -172,7 +172,7 @@ Question: "Descreva os pontos de atenção para o revisor:"
 
 Based on branch name and changes, generate classification in format:
 ```
-{tipo}({escopo}): {assunto}
+{type}({scope}): {subject}
 ```
 
 Examples:
@@ -181,15 +181,15 @@ Examples:
 - `refactor(PROJ-901): simplify payment validation logic`
 - `perf(PROJ-732): optimize database queries in order processing`
 
-**tipo options:**
-- `feat` - Nova funcionalidade
-- `fix` - Correção de bug
-- `docs` - Apenas documentação
-- `style` - Formatação, lint
-- `refactor` - Refatoração sem mudança de comportamento
-- `perf` - Melhoria de performance
-- `test` - Adição/correção de testes
-- `chore` - Tarefas de manutenção, build, CI/CD
+**type options:**
+- `feat` - New functionality
+- `fix` - Bug fix
+- `docs` - Documentation only
+- `style` - Formatting, lint
+- `refactor` - Refactor without behavior change
+- `perf` - Performance improvement
+- `test` - Adding/fixing tests
+- `chore` - Maintenance, build, CI/CD tasks
 
 #### Step 5: Generate PR Description
 
@@ -197,24 +197,24 @@ Read [assets/pull_request_template.md](assets/pull_request_template.md) for the 
 
 Build the PR body following that template exactly. Fill each section with data collected from Steps 1-4:
 
-- **Classificacao**: `{tipo}({escopo}): {assunto}` from Step 4
-- **Descricao**: Generate from git diff and commit messages. Be concise.
-- **Links e Referencias**: Jira link + any additional links from user answers
-- **Tipo de Mudanca**: Mark checkboxes based on user selection
+- **Classification**: `{type}({scope}): {subject}` from Step 4
+- **Description**: Generate from git diff and commit messages. Be concise.
+- **Links and References**: Jira link + any additional links from user answers
+- **Type of Change**: Mark checkboxes based on user selection
 - **Checklist**: Mark checkboxes based on user answers
-- **Impacto e Consideracoes**: Content from user answers, or defaults ("Sem impacto", "100% compativel", "Rollback seguro")
-- **Para o Revisor**: Content from user answers or "N/A"
+- **Impact and Considerations**: Content from user answers, or defaults ("No impact", "100% compatible", "Safe rollback")
+- **For the Reviewer**: Content from user answers or "N/A"
 
 Append at the end:
 
 ```markdown
-## Arquivos Modificados
+## Modified Files
 
 ```
 {output of git diff --stat}
 ```
 
-### Detalhes Tecnicos
+### Technical Details
 
 {analyze changed files and provide bullet list of key changes with line numbers}
 ```
@@ -223,7 +223,7 @@ Append at the end:
 
 1. Detect the **PR base** branch (see "Detecting base branches" above). Store it as `$PR_BASE`.
 2. Verify branch is pushed: Check `git status -sb` shows tracking info
-3. If not pushed, ask user: "Branch não está no remote. Deseja fazer push agora?"
+3. If not pushed, ask user: "Branch is not on remote. Push now?"
 4. If yes: `git push -u origin {branch-name}`
 5. Create PR: `gh pr create --base $PR_BASE --title "{title}" --body "{body}"`
 6. Return PR URL to user
@@ -232,20 +232,20 @@ Append at the end:
 
 Provide clear summary:
 ```
-✅ PR #{number} criado com sucesso!
+✅ PR #{number} created successfully!
 
 **URL:** {pr_url}
 
-**Resumo:**
-- Tipo: {tipo}
-- Arquivos modificados: {count}
-- Checklist completado: {marked_items}/{total_items}
+**Summary:**
+- Type: {type}
+- Files modified: {count}
+- Checklist completed: {marked_items}/{total_items}
 
-**Próximos passos:**
-1. Revisar o PR no GitHub
-2. Solicitar revisores apropriados
-3. Aguardar CI/CD passar
-4. Merge após aprovação
+**Next steps:**
+1. Review the PR on GitHub
+2. Request appropriate reviewers
+3. Wait for CI/CD to pass
+4. Merge after approval
 ```
 
 ---
@@ -253,22 +253,20 @@ Provide clear summary:
 ## Important Guidelines
 
 ### DO:
-- ✅ Ask questions **one at a time** using `AskUserQuestion` tool
-- ✅ Use multiSelect: true only when multiple selections make sense
-- ✅ Provide clear, concise option labels in Portuguese
-- ✅ Generate smart defaults based on git history and code analysis
-- ✅ Include file paths and line numbers in technical details
-- ✅ Use emojis consistently with template (🏷️, 📝, 🎯, 🔄, 🧪, 🔍, 📋, 📊)
-- ✅ Verify branch is pushed before creating PR
-- ✅ Handle errors gracefully (e.g., branch not found, gh CLI not authenticated)
+- Ask questions **one at a time** using `AskUserQuestion` tool
+- Use multiSelect: true only when multiple selections make sense
+- Provide clear, concise option labels in English
+- Generate smart defaults based on git history and code analysis
+- Include file paths and line numbers in technical details
+- Verify branch is pushed before creating PR
+- Handle errors gracefully (e.g., branch not found, gh CLI not authenticated)
 
 ### DON'T:
-- ❌ Ask all questions at once (overwhelming)
-- ❌ Use technical jargon in questions - keep it simple
-- ❌ Skip analysis of changed files
-- ❌ Create PR without user confirmation
-- ❌ Forget to add commit signature if not present
-- ❌ Include excessive verbosity in descriptions (template warns against it)
+- Ask all questions at once (overwhelming)
+- Use technical jargon in questions — keep it simple
+- Skip analysis of changed files
+- Create PR without user confirmation
+- Include excessive verbosity in descriptions (the template warns against it)
 
 ---
 
@@ -276,55 +274,54 @@ Provide clear summary:
 
 **Branch not pushed:**
 ```
-⚠️ A branch {branch-name} não está no remote.
-Deseja fazer push agora? (git push -u origin {branch-name})
+⚠️ Branch {branch-name} is not on remote.
+Push now? (git push -u origin {branch-name})
 ```
 
 **No changes committed:**
 ```
-❌ Não há commits para criar PR.
-Por favor, commit suas mudanças primeiro.
+❌ No commits to create a PR.
+Please commit your changes first.
 ```
 
 **gh CLI not authenticated:**
 ```
-❌ GitHub CLI não está autenticado.
-Execute: gh auth login
+❌ GitHub CLI is not authenticated.
+Run: gh auth login
 ```
 
 **PR already exists:**
 ```
-ℹ️ Já existe um PR para esta branch: {existing_pr_url}
-Deseja atualizar a descrição?
+ℹ️ A PR already exists for this branch: {existing_pr_url}
+Would you like to update its description?
 ```
 
 ---
 
 ## Example Usage
 
-**User:** `/creating-pull-request` ou "Crie um PR para esta branch"
+**User:** `/creating-pull-request` or "Create a PR for this branch"
 
 **Skill Flow:**
-1. Analisa branch PROJ-814
-2. Identifica mudanças em 2 arquivos (error handling)
-3. Pergunta tipo de mudança → User seleciona "Bug fix"
-4. Valida Jira link → User confirma
-5. Pergunta links adicionais → User seleciona "Nenhum"
-6. Pergunta checklist → User marca 5/6 items
-7. Pergunta impactos → User seleciona "Nenhum impacto especial"
-8. Pergunta pontos de atenção → User adiciona notas
-9. Gera classificação: `fix(PROJ-814): enhance error handling`
-10. Cria PR com descrição completa
-11. Retorna URL do PR #39
+1. Analyzes branch PROJ-814
+2. Identifies changes in 2 files (error handling)
+3. Asks PR type → User selects "Bug fix"
+4. Validates Jira link → User confirms
+5. Asks for additional links → User selects "None"
+6. Asks checklist → User marks 5/6 items
+7. Asks impacts → User selects "No special impact"
+8. Asks reviewer notes → User adds notes
+9. Generates classification: `fix(PROJ-814): enhance error handling`
+10. Creates PR with full description
+11. Returns PR URL #39
 
 ---
 
 ## Tips for Better PRs
 
-- **Be concise:** Template warns against excessive verbosity
+- **Be concise:** The template warns against excessive verbosity
 - **Focus on why:** Explain motivation, not just what changed
 - **Add context:** Help reviewers understand business impact
 - **Highlight risks:** Call out potential issues proactively
 - **Test thoroughly:** Mark checklist items honestly
 - **Think about rollback:** Always have a plan B
-

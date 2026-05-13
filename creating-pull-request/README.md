@@ -2,7 +2,7 @@
 
 A Claude Code skill that automates pull request creation following a structured template, with interactive prompts for checklist items, Jira links, impact analysis, and reviewer notes.
 
-> **Language note:** the user-facing prompts and the PR description template are in **Portuguese (PT-BR)**. The skill metadata and internal instructions are in English. If you need a fully English-only version, fork and translate the prompts in `SKILL.md` and the template in `assets/pull_request_template.md`.
+The skill responds to both English and Portuguese trigger phrases (e.g. *"create pull request"* or *"criar PR"*), but its user-facing prompts and the PR description template are in English.
 
 ---
 
