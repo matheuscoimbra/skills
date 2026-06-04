@@ -1,0 +1,14 @@
+{
+  "name": "matheus-skills",
+  "description": "A collection of Claude Code skills.",
+  "owner": {
+    "name": "matheus-coimbra"
+  },
+  "plugins": [
+    {
+      "name": "creating-pull-request",
+      "source": "./creating-pull-request",
+      "description": "Automated PR creation following a structured template, with interactive prompts and an autonomous mode that infers answers from git context."
+    }
+  ]
+}

@@ -10,7 +10,20 @@ A collection of [Claude Code](https://docs.claude.com/en/docs/claude-code) skill
 
 ## Installation
 
-Each skill lives in its own directory. To install one, copy or symlink its folder into `~/.claude/skills/`:
+### Via plugin marketplace (recommended)
+
+This repository is a Claude Code plugin marketplace. Add it once, then install any skill from it:
+
+```bash
+/plugin marketplace add matheuscoimbra/skills
+/plugin install creating-pull-request@matheus-skills
+```
+
+Run `/plugin marketplace update` to pull new versions later.
+
+### Manual install
+
+Alternatively, symlink a skill directly into `~/.claude/skills/`:
 
 ```bash
 git clone https://github.com/matheuscoimbra/skills.git

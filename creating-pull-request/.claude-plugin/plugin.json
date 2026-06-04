@@ -1,0 +1,8 @@
+{
+  "name": "creating-pull-request",
+  "description": "Automated PR creation following the project's pull request template, with interactive prompts and an autonomous mode that infers answers from git context.",
+  "version": "1.0.0",
+  "author": {
+    "name": "matheus-coimbra"
+  }
+}
