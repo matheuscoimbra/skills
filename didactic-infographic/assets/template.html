@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!--
+  ============================================================================
+  DIDACTIC INFOGRAPHIC TEMPLATE  (landscape 1840x1060, render at 2x)
+  ----------------------------------------------------------------------------
+  This is a WORKING EXAMPLE. To make a new infographic:
+    1. Change the <h1> title (wrap accent words in <span class="ac">...</span>).
+    2. Replace the 5 panels with your topic. Each panel = icon + .pnum eyebrow
+       + .psub subheading + .ptext paragraph + a .code block OR a <ul>.
+    3. Swap icons from references/style.md (or draw new ones in the same style).
+    4. Rewrite the .tagline at the bottom (the one-line thesis).
+    5. Render:  bash scripts/render.sh this.html out.png
+       then READ out.png and fix any clipped code / overflow / empty panels.
+  Code blocks use white-space:pre and overflow:hidden -> WRAP long lines by hand.
+  Full design spec, color tokens, type scale, and icon library: references/style.md
+  ============================================================================
+-->
+
+<meta charset="utf-8">
+<style>
+  :root{
+    --bg:#091020; --bg2:#070c18;
+    --panel:#0f1c30; --panel2:#0c1726;
+    --pb:rgba(95,160,225,0.32);
+    --blue:#5fb3ee; --teal:#54d6d0;
+    --white:#f3f8fd; --text:#bccddf; --mut:#8497ad;
+    --green:#79e6a2; --amber:#f3b653; --orange:#ef7c46;
+    /* code */
+    --c-cmt:#6fae7d; --c-kw:#e08a52; --c-str:#8fcf90; --c-fn:#6cc0ee; --c-num:#d98a6a; --c-txt:#cfe0f0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:1840px;height:1060px;}
+  body{
+    font-family:'Inter',sans-serif; color:var(--text);
+    background:radial-gradient(130% 110% at 50% -10%, #112643 0%, var(--bg) 50%, var(--bg2) 100%);
+    padding:26px 34px 22px;
+  }
+  .page{height:100%; display:flex; flex-direction:column;}
+
+  h1{font-size:42px; font-weight:900; color:var(--white); text-align:center; letter-spacing:-0.5px; line-height:1.05;}
+  h1 .ac{color:var(--blue);}
+  .rule{height:3px; width:170px; margin:11px auto 16px; background:linear-gradient(90deg,transparent,var(--blue),transparent);}
+
+  .panel1{display:flex; gap:24px; background:linear-gradient(180deg,var(--panel),var(--panel2)); border:1.5px solid var(--pb); border-radius:14px; padding:18px 22px; box-shadow:inset 0 0 60px rgba(40,90,150,0.12);}
+  .panel1 .left{flex:0 0 41%;}
+  .panel1 .codewrap{flex:1; display:flex; align-items:center;}
+
+  .columns{flex:1; display:flex; gap:18px; margin-top:16px; min-height:0;}
+  .col{flex:1; display:flex; flex-direction:column; gap:16px; min-height:0;}
+  .panel{flex:1; display:flex; flex-direction:column; background:linear-gradient(180deg,var(--panel),var(--panel2)); border:1.5px solid var(--pb); border-radius:14px; padding:16px 20px; box-shadow:inset 0 0 50px rgba(40,90,150,0.1); min-height:0;}
+
+  .phead{display:flex; align-items:center; gap:15px; margin-bottom:9px;}
+  .icon{flex:0 0 58px; width:58px; height:58px; display:flex; align-items:center; justify-content:center;
+        background:radial-gradient(circle at 40% 30%, rgba(95,179,238,0.25), rgba(95,179,238,0.05)); border:1.5px solid rgba(95,179,238,0.4); border-radius:12px;}
+  .icon svg{width:38px; height:38px;}
+  .pnum{font-size:18px; font-weight:800; color:var(--blue); letter-spacing:.2px; line-height:1.15;}
+  .pnum.or{color:var(--orange);} .pnum.tl{color:var(--teal);}
+  .psub{font-size:23px; font-weight:800; color:var(--white); letter-spacing:-.4px; line-height:1.08; margin-top:2px;}
+  .ptext{font-size:15.5px; line-height:1.5; color:var(--text); margin-bottom:10px;}
+  .ptext b{color:var(--white); font-weight:700;}
+
+  ul{list-style:none; display:flex; flex-direction:column; gap:9px; margin-top:2px;}
+  li{display:flex; gap:11px; font-size:14.5px; line-height:1.42; color:var(--text);}
+  li .mk{flex:0 0 auto; font-weight:900; font-size:16px;}
+  li.chk .mk{color:var(--teal);} li.dot .mk{color:var(--blue);}
+  li b{color:var(--white); font-weight:700;}
+
+  .code{font-family:'DejaVu Sans Mono',monospace; font-size:14px; line-height:1.62; background:#070f1c; border:1px solid rgba(95,160,225,0.25); border-left:3px solid var(--blue); border-radius:9px; padding:13px 16px; color:var(--c-txt); white-space:pre; overflow:hidden; width:100%;}
+  .code.sm{font-size:13px; line-height:1.55;}
+  .cmt{color:var(--c-cmt);} .kw{color:var(--c-kw);} .str{color:var(--c-str);} .fn{color:var(--c-fn);} .num{color:var(--c-num);} .hl{color:#f3b653;}
+  .mt{margin-top:11px;}
+
+  .tagline{margin-top:14px; text-align:center; font-size:25px; font-weight:900; color:var(--blue); letter-spacing:-.3px;}
+  .tagline .w{color:var(--white);}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>commit-msg Hook Global: <span class="ac">Rastreabilidade e Padrão</span> em Todo Commit</h1>
+  <div class="rule"></div>
+
+  <!-- PANEL 1 : full width -->
+  <div class="panel1">
+    <div class="left">
+      <div class="phead">
+        <div class="icon">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#5fb3ee" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="32" cy="32" r="12"/>
+            <circle cx="32" cy="32" r="25" stroke-opacity=".35"/>
+            <line x1="7" y1="32" x2="57" y2="32" stroke-opacity=".35"/>
+            <path d="M32 7 C18 18 18 46 32 57 C46 46 46 18 32 7" stroke-opacity=".35"/>
+            <circle cx="32" cy="7" r="3.5" fill="#5fb3ee" stroke="none"/>
+            <circle cx="57" cy="32" r="3.5" fill="#5fb3ee" stroke="none"/>
+            <circle cx="32" cy="57" r="3.5" fill="#5fb3ee" stroke="none"/>
+            <circle cx="7" cy="32" r="3.5" fill="#5fb3ee" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="pnum">1. O Cenário — Hook Global</div>
+          <div class="psub">Um hook, todos os repositórios</div>
+        </div>
+      </div>
+      <div class="ptext">Um único arquivo em <b>~/.git-hooks/commit-msg</b> roda em <b>todo</b> repositório da máquina via <b>core.hooksPath</b>. Ele intercepta a mensagem antes de salvar o commit, faz a higiene e a validação — sem você lembrar de nada.</div>
+    </div>
+    <div class="codewrap">
+      <div class="code"><span class="cmt"># habilita o hook para TODOS os repositórios</span>
+git config <span class="kw">--global</span> core.hooksPath ~/.git-hooks
+
+<span class="cmt">#!/usr/bin/env bash</span>
+<span class="kw">set</span> -euo pipefail   <span class="cmt"># falha cedo, nunca em silêncio</span>
+<span class="fn">COMMIT_MSG_FILE</span>=<span class="str">"$1"</span>   <span class="cmt"># git passa o caminho da mensagem</span></div>
+    </div>
+  </div>
+
+  <!-- TWO COLUMNS -->
+  <div class="columns">
+
+    <!-- LEFT COLUMN -->
+    <div class="col">
+
+      <!-- PANEL 2 -->
+      <div class="panel">
+        <div class="phead">
+          <div class="icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#5fb3ee" stroke-width="2.4" stroke-linjoin="round">
+              <path d="M33 7 H53 a4 4 0 0 1 4 4 V31 L31 57 a4 4 0 0 1 -5.6 0 L7 38.6 a4 4 0 0 1 0 -5.6 Z" stroke-linejoin="round"/>
+              <circle cx="45" cy="19" r="4.2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="pnum">2. Etapa 1 — Injeção da Chave Jira</div>
+            <div class="psub">Carimba o ticket a partir da branch</div>
+          </div>
+        </div>
+        <div class="ptext">Lê o nome da branch, extrai o ticket por regex e prefixa a 1ª linha — só se ainda não estiver lá. <b>Você nunca digita o número à mão.</b></div>
+        <div class="code sm"><span class="fn">branch</span>=$(git branch <span class="kw">--show-current</span>)
+<span class="fn">ticket</span>=$(<span class="kw">echo</span> <span class="str">"$branch"</span> \
+  | grep <span class="kw">-oE</span> <span class="str">'[A-Z][A-Z0-9]*-[0-9]+'</span> | head <span class="num">-1</span>)
+<span class="cmt"># prefixa só se ainda não estiver na mensagem</span>
+sed <span class="kw">-i</span> <span class="str">"1s/^/[$ticket] /"</span> <span class="str">"$COMMIT_MSG_FILE"</span></div>
+        <div class="ptext mt"><span class="hl">feature/KN-123-login</span> &nbsp;→&nbsp; <b>[KN-123]</b> feat: add login screen</div>
+      </div>
+
+      <!-- PANEL 3 -->
+      <div class="panel">
+        <div class="phead">
+          <div class="icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#5fb3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="33" height="46" rx="3"/>
+              <line x1="16" y1="21" x2="35" y2="21"/><line x1="16" y1="30" x2="30" y2="30"/>
+              <circle cx="43" cy="42" r="11"/><line x1="51" y1="50" x2="58" y2="57"/>
+              <path d="M39 42 l3 3 l6 -7" stroke="#79e6a2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="pnum tl">3. Etapa 2 — Conventional Commits</div>
+            <div class="psub">Exige o padrão antes de salvar</div>
+          </div>
+        </div>
+        <div class="ptext">Remove o prefixo <b>[KN-123]</b> só para checar, então valida o tipo contra a regex. Fora do padrão → commit barrado.</div>
+        <div class="code sm"><span class="cmt"># type(scope)!: descrição</span>
+<span class="hl">^(</span>feat<span class="hl">|</span>fix<span class="hl">|</span>chore<span class="hl">|</span>docs<span class="hl">|</span>style<span class="hl">|</span>refactor
+ <span class="hl">|</span>test<span class="hl">|</span>build<span class="hl">|</span>ci<span class="hl">|</span>perf<span class="hl">|</span>revert<span class="hl">)</span>(\(.+\))?!?:\s.+</div>
+        <ul style="margin-top:11px;">
+          <li class="dot"><span class="mk">›</span><span><b>Bypass automático</b> para Merge, Revert, fixup! e squash! — rebase interativo não quebra.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col">
+
+      <!-- PANEL 4 -->
+      <div class="panel">
+        <div class="phead">
+          <div class="icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#5fb3ee" stroke-width="2.4">
+              <rect x="21" y="6" width="22" height="52" rx="10"/>
+              <circle cx="32" cy="21" r="7" fill="#79e6a2" stroke="none"/>
+              <circle cx="32" cy="43" r="7" fill="#f3b653" stroke="none"/>
+            </svg>
+          </div>
+          <div>
+            <div class="pnum">4. O Resultado — Passa ou Barra</div>
+            <div class="psub">Feedback imediato no terminal</div>
+          </div>
+        </div>
+        <div class="ptext">No padrão, o commit segue. Fora dele, o hook <b>bloqueia e ensina</b>: mostra o que veio errado, os tipos válidos e exemplos prontos.</div>
+        <div class="code sm"><span style="color:#79e6a2;">✓ [commit-msg] All checks passed</span>
+
+<span style="color:#f3b653;">✕ [commit-msg] BLOCKED: Invalid format</span>
+  Got: <span class="str">corrige bug do login</span>
+  Expected: <span class="fn">&lt;type&gt;[scope]: &lt;description&gt;</span>
+  ex: <span class="str">fix(auth): resolve login timeout</span></div>
+      </div>
+
+      <!-- PANEL 5 -->
+      <div class="panel">
+        <div class="phead">
+          <div class="icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#5fb3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="12" y="11" width="40" height="47" rx="4"/>
+              <rect x="24" y="6" width="16" height="9" rx="2" fill="rgba(95,179,238,0.25)"/>
+              <path d="M19 25 l3 3 l5 -6" stroke="#79e6a2"/><line x1="32" y1="26" x2="46" y2="26"/>
+              <path d="M19 37 l3 3 l5 -6" stroke="#79e6a2"/><line x1="32" y1="38" x2="46" y2="38"/>
+              <path d="M19 49 l3 3 l5 -6" stroke="#79e6a2"/><line x1="32" y1="50" x2="46" y2="50"/>
+            </svg>
+          </div>
+          <div>
+            <div class="pnum">5. Por Que Vale a Pena</div>
+            <div class="psub">Guard rails para o histórico</div>
+          </div>
+        </div>
+        <ul>
+          <li class="chk"><span class="mk">✓</span><span><b>Rastreabilidade:</b> todo commit aponta pro ticket Jira, sem esforço manual.</span></li>
+          <li class="chk"><span class="mk">✓</span><span><b>Automação:</b> Conventional Commits destrava changelog e versionamento semântico (semantic-release).</span></li>
+          <li class="chk"><span class="mk">✓</span><span><b>Global:</b> um hook via core.hooksPath cobre todos os repositórios da máquina.</span></li>
+          <li class="chk"><span class="mk">✓</span><span><b>Erro que ensina:</b> a mensagem de bloqueio mostra tipos válidos e exemplos pra corrigir na hora.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tagline">O hook não atrasa o commit — <span class="w">ele protege o histórico do time.</span></div>
+</div>
+</body>
+</html>

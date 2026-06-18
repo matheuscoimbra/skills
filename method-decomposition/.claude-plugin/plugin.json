@@ -1,0 +1,8 @@
+{
+  "name": "method-decomposition",
+  "description": "Decide whether and how to decompose a method/function in Java, Kotlin, or TypeScript — extraction thresholds, when NOT to extract, and stack-specific boundaries (Transactional/WebFlux/SQS), with sources to cite.",
+  "version": "1.0.0",
+  "author": {
+    "name": "matheus-coimbra"
+  }
+}

@@ -9,6 +9,26 @@
       "name": "creating-pull-request",
       "source": "./creating-pull-request",
       "description": "Automated PR creation following a structured template, with interactive prompts and an autonomous mode that infers answers from git context."
+    },
+    {
+      "name": "didactic-infographic",
+      "source": "./didactic-infographic",
+      "description": "Create dense, didactic, multi-panel technical infographics (landscape, dark engineering-blueprint style) rendered to a high-resolution PNG via headless Chrome."
+    },
+    {
+      "name": "java-25-excellence",
+      "source": "./java-25-excellence",
+      "description": "Non-obvious Java 25 deltas: feature status (final/preview/removed), virtual-thread fan-out against finite downstreams, ThreadLocal-to-ScopedValue migration, and pinning facts."
+    },
+    {
+      "name": "method-decomposition",
+      "source": "./method-decomposition",
+      "description": "Decide whether and how to decompose a method/function in Java, Kotlin, or TypeScript — extraction thresholds, when NOT to extract, and stack-specific boundaries (Transactional/WebFlux/SQS), with sources to cite."
+    },
+    {
+      "name": "spring-webflux-webclient",
+      "source": "./spring-webflux-webclient",
+      "description": "Expert guidance for Spring WebFlux and WebClient: reactive HTTP clients, Mono/Flux operations, timeouts, and retry/circuit-breaker error handling. Covers Spring Boot 3.5.x, Framework 6.2.x, and Reactor 2025.0."
     }
   ]
 }

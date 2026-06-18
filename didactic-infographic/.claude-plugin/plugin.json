@@ -1,0 +1,8 @@
+{
+  "name": "didactic-infographic",
+  "description": "Create dense, didactic, multi-panel technical infographics (landscape, dark engineering-blueprint style) rendered to a high-resolution PNG via headless Chrome.",
+  "version": "1.0.0",
+  "author": {
+    "name": "matheus-coimbra"
+  }
+}

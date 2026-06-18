@@ -1,0 +1,8 @@
+{
+  "name": "spring-webflux-webclient",
+  "description": "Expert guidance for Spring WebFlux and WebClient: reactive HTTP clients, Mono/Flux operations, timeouts, and retry/circuit-breaker error handling. Covers Spring Boot 3.5.x, Framework 6.2.x, and Reactor 2025.0.",
+  "version": "1.0.0",
+  "author": {
+    "name": "matheus-coimbra"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "java-25-excellence",
+  "description": "Non-obvious Java 25 deltas: feature status (final/preview/removed), virtual-thread fan-out against finite downstreams, ThreadLocal-to-ScopedValue migration, and pinning facts.",
+  "version": "1.0.0",
+  "author": {
+    "name": "matheus-coimbra"
+  }
+}
