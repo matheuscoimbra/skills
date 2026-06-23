@@ -14,15 +14,16 @@ Methods exist to be **read**, not to be short. Optimise for a reader who has nev
 
 **Fowler's heuristic (*Refactoring*, 2nd ed., p. 110):** *"the key is the semantic distance between the method name and the method body. If extracting improves clarity, do it, even if the name is longer than the code you have extracted."* The corollary is also true: if it does NOT improve clarity, do not extract.
 
-## When to use this skill
+## Workflow
 
-- Writing or reviewing a method that feels too long or too short.
-- About to extract a private helper and unsure if it's worth it.
-- Planning the shape of a new `@Service` / use-case / WebFlux pipeline / SQS consumer.
-- Hitting a Sonar `S138` / `S3776` / `S1541` flag and deciding fix vs. waive.
-- A reviewer suggests "split this method" — you want sources to argue the trade-off.
+When a method's shape or size is the question, work through these steps in order:
 
-**Don't load this for:** trivial CRUD that mirrors existing code, renames, formatting, dead-code removal.
+1. **Locate the decision point.** Identify the specific method you are writing, expanding, or being asked to split — this guidance applies per method, not per file.
+2. **Measure before judging (Java, on demand).** If complexity is the real question and the method nests lambdas/streams/switches, run `scripts/measure-complexity.sh <file.java>` for real cognitive/cyclomatic numbers instead of guessing. Skip for Kotlin/TS or when PMD is absent — estimate by reading.
+3. **Compare against the limits.** Check the method against the *Concrete limits* table (length, cognitive/cyclomatic complexity, nesting, parameters). Treat every breach as a smell to investigate, not an automatic failure.
+4. **Decide extract vs. inline.** Apply *When to EXTRACT* and *When NOT to extract*. Extract only when the name encodes a distinct level of abstraction or domain rule; never to satisfy a line count.
+5. **Respect stack boundaries.** Before moving code, apply the stack-specific notes — `@Transactional` self-invocation, WebFlux chain stages, `@Service` / repository / SQS layering — and never reorder I/O calls as a side effect of decomposition.
+6. **Self-check.** Run the *Self-check before submitting* list on each method you changed; fix anything that fails the step-down / single-abstraction test.
 
 **Companion skill — `java-flow-guideline`:** different altitude, not a rival. That skill decides
 *where* an artifact belongs (which layer/package) and *how* to build and test it; this skill decides
@@ -54,7 +55,7 @@ it. Do **not** run this on every edit or as a gate; run it once, at the decision
 Run the bundled script (it self-locates `assets/pmd-ruleset.xml` and skips cleanly if PMD is absent):
 
 ```bash
-scripts/measure-complexity.sh <file.java>        # or no args → changed .java files in the git repo
+scripts/measure-complexity.sh <file.java>        # or no args → uncommitted + untracked .java files
 ```
 
 Output is one line per method over threshold, e.g.
